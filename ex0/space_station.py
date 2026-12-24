@@ -31,7 +31,7 @@ def main() -> None:
         crew_size=6,
         power_level=85.5,
         oxygen_level=92.3,
-        last_maintenance=datetime.datetime(2002, 6, 12)
+        last_maintenance=datetime.datetime(2002, 6, 12),
     )
     print("Valid station created:")
     space_station.show()
@@ -44,7 +44,7 @@ def main() -> None:
             crew_size=21,
             power_level=85.5,
             oxygen_level=92.3,
-            last_maintenance=datetime.datetime(2002, 6, 12)
+            last_maintenance=datetime.datetime(2002, 6, 12),
         )
     except ValidationError as ve:
         print(ve.errors()[0]["msg"])

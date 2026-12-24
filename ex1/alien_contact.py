@@ -5,22 +5,22 @@ import json
 
 
 class ContactType(Enum):
-    radio = 'radio'
-    visual = 'visual'
-    physical = 'physical'
-    telepathic = 'telepathic'
+    radio = "radio"
+    visual = "visual"
+    physical = "physical"
+    telepathic = "telepathic"
 
 
 class AlienContact(BaseModel):
-    contact_id : str = Field(..., min_length=5, max_length=15)
-    timestamp : datetime
-    location : str = Field(..., min_length=3, max_length=100)
-    contact_type : ContactType
-    signal_strength : float = Field(..., ge=0.0, le=10.0)
+    contact_id: str = Field(..., min_length=5, max_length=15)
+    timestamp: datetime
+    location: str = Field(..., min_length=3, max_length=100)
+    contact_type: ContactType
+    signal_strength: float = Field(..., ge=0.0, le=10.0)
     duration_minutes: int = Field(..., ge=1, le=1440)
-    witness_count : int = Field(..., ge=1, le=100)
-    message_received : str | None = Field(max_length=500, default=None)
-    is_verified : bool = Field(default=False)
+    witness_count: int = Field(..., ge=1, le=100)
+    message_received: str | None = Field(max_length=500, default=None)
+    is_verified: bool = Field(default=False)
 
     @model_validator(mode="after")
     def alien_contact_check(self):
@@ -39,14 +39,18 @@ class AlienContact(BaseModel):
     def witness_check(self):
         if self.contact_type == ContactType.telepathic:
             if self.witness_count < 3:
-                raise ValueError("Telepathic contact requires at least 3 witnesses.")
+                raise ValueError(
+                    "Telepathic contact requires at least 3 witnesses."
+                )
         return self
 
     @model_validator(mode="after")
     def signal_check(self):
         if self.signal_strength > 7.0:
             if not self.message_received:
-                raise ValueError("Strong signals (>7.0) should include received messages.")
+                raise ValueError(
+                    "Strong signals (>7.0) should include received messages."
+                )
         return self
 
     def show(self):
@@ -61,7 +65,7 @@ class AlienContact(BaseModel):
 
 def main() -> None:
     print("Alien Contact Log Validation")
-    print("="*38)
+    print("=" * 38)
     print("Valid contact report:")
     with open("generated_data/alien_contacts.json") as file:
         json_list = json.load(file)
@@ -71,7 +75,7 @@ def main() -> None:
             except ValidationError as e:
                 print(e.errors()[0]["msg"])
             print()
-    print("="*38)
+    print("=" * 38)
     print("Expected validation error:")
     with open("generated_data/invalid_contacts.json") as file:
         json_list = json.load(file)
@@ -85,4 +89,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
